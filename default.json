@@ -12,6 +12,7 @@
   "npmrc": "allow-remote=all",
   "npmrcMerge": true,
   "rangeStrategy": "pin",
+  "rebaseWhen": "conflicted",
   "lockFileMaintenance": {
     "enabled": true
   },

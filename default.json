@@ -37,6 +37,32 @@
         "github-actions"
       ],
       "automerge": true
+    },
+    {
+      "description": "Godot bumps need the Nix hash refreshed and matching export templates, so they never automerge",
+      "matchDepNames": [
+        "godotengine/godot"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "Renovate cannot refresh the Nix hash of the Godot download: update it (`nix store prefetch-file <url>`, or let the build report the expected hash) and install the matching export templates before merging."
+      ]
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Godot engine pinned as godotVersion = \"<version>-stable\" in Nix files",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)(flake|shell|default)\\.nix$/"
+      ],
+      "matchStrings": [
+        "godotVersion\\s*=\\s*\"(?<currentValue>\\d+\\.\\d+(?:\\.\\d+)?)-stable\""
+      ],
+      "depNameTemplate": "godotengine/godot",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "loose",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+(?:\\.\\d+)?)-stable$"
     }
   ]
 }
